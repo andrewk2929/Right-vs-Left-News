@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Right vs Left | Source Settings{% endblock %}
+{% block content %}
+
+<h2 class="mb-2">Customize your sources</h2>
+<p class="text-muted">
+  Pick which sites count as right, left, or neutral. Leave a category with nothing checked
+  and no custom domains to fall back to the defaults (neutral can be left empty on purpose
+  to skip it entirely).
+</p>
+
+<form action="{{ url_for('views.settings') }}" method="POST">
+  <div class="row g-4">
+    {% for bias, label in [("right", "Right"), ("left", "Left"), ("neutral", "Neutral")] %}
+      <div class="col-md-4">
+        <h5 class="bias-{{ bias }}">{{ label }}</h5>
+        {% for domain, name in all_sources[bias] %}
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="{{ bias }}_domain" value="{{ domain }}"
+              id="{{ bias }}_{{ domain }}" {% if domain in selected[bias] %}checked{% endif %}>
+            <label class="form-check-label" for="{{ bias }}_{{ domain }}">{{ name }} ({{ domain }})</label>
+          </div>
+        {% endfor %}
+        <label class="form-label mt-3 small" for="{{ bias }}_custom">Add custom domains (comma-separated)</label>
+        <input type="text" class="form-control form-control-sm" id="{{ bias }}_custom" name="{{ bias }}_custom"
+          placeholder="example.com, another-site.com" value="{{ custom_extra[bias] }}">
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="mt-4">
+    <button type="submit" class="btn btn-dark">Save preferences</button>
+  </div>
+</form>
+
+<form action="{{ url_for('views.reset_settings') }}" method="POST" class="mt-2">
+  <button type="submit" class="btn btn-link text-muted p-0">Reset to defaults</button>
+</form>
+
+{% endblock %}

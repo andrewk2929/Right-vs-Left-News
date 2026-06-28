@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Right vs Left | Breaking News | Home{% endblock %}
+{% block content %}
+<div class="text-center mb-4">
+  <h1 class="fw-bold"><span class="brand-right">RIGHT</span> <small class="text-muted">vs</small> <span class="brand-left">LEFT</span></h1>
+  <p class="text-muted">Search a topic and see how right-leaning, left-leaning, and neutral sources are covering it.</p>
+</div>
+
+<form action="{{ url_for('views.search') }}" method="POST" class="search-form mx-auto">
+  <input type="text" id="topic" name="topic" placeholder="Enter a news topic" required autofocus>
+  <button type="submit" class="search-submit" aria-label="Search">
+    <span class="material-symbols-outlined">search</span>
+  </button>
+</form>
+
+<div class="row justify-content-center text-center mt-4 g-3">
+  <div class="col-sm-4">
+    <div class="source-summary">
+      <h6 class="brand-right">RIGHT</h6>
+      <small class="text-muted">{{ selected.right | join(", ") if selected.right else "none selected" }}</small>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="source-summary">
+      <h6 class="brand-left">LEFT</h6>
+      <small class="text-muted">{{ selected.left | join(", ") if selected.left else "none selected" }}</small>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <div class="source-summary">
+      <h6 class="text-secondary">NEUTRAL</h6>
+      <small class="text-muted">{{ selected.neutral | join(", ") if selected.neutral else "none selected" }}</small>
+    </div>
+  </div>
+</div>
+<p class="text-center mt-2">
+  <a href="{{ url_for('views.settings') }}">Customize your sources</a>
+</p>
+{% endblock %}
